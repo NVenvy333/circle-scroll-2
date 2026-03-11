@@ -1,0 +1,225 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #121212; /* Off-black */
+    height: 100vh;
+    position: relative; /* Changed to allow free placement of title and wheel */
+    overflow: hidden;
+    font-family: 'Field Gothic', sans-serif; 
+}
+
+/* =========================================
+   PAGE TITLE STYLES
+   ========================================= */
+.page-title {
+    position: absolute;
+    top: 50%; 
+    left: 80px; /* Gives the left-aligned text a clean margin */
+    transform: translateY(-50%); /* Perfectly centers vertically */
+    text-align: left; 
+    color: #1ed760; /* Keeps your Spotify green accent! */
+    z-index: 10; 
+    pointer-events: none; 
+    margin: 0;
+}
+
+.title-line-1 {
+    display: block; 
+    font-family: 'Field Gothic Extended', sans-serif;
+    font-weight: 700;
+    font-size: 72pt;
+    line-height: 1; 
+}
+
+.title-line-2 {
+    display: block;
+    font-family: 'Field Gothic', sans-serif;
+    font-weight: 400; 
+    font-size: 48pt;
+    line-height: 1.1;
+}
+
+.title-line-3 {
+    display: block;
+    font-family: 'Field Gothic', sans-serif;
+    font-weight: 300; 
+    font-size: 24pt;
+    line-height: 1.2;
+    margin-top: 10px; 
+}
+
+/* =========================================
+   SPINNING WHEEL STYLES
+   ========================================= */
+.gallery-container {
+    position: absolute;
+    top: 50%; /* Centers the wheel vertically */
+    right: 0; /* Pins the axle of the wheel exactly to the right border */
+    width: 0; 
+    height: 0; 
+}
+
+.artwork {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 250px;
+    margin-top: -125px; 
+    margin-left: -100px; 
+    cursor: pointer;
+    perspective: 1000px; 
+}
+
+.artwork-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.artwork.flipped .artwork-inner {
+    transform: rotateY(180deg);
+}
+
+.artwork-front, .artwork-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; 
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 2px solid transparent;
+    transition: border 0.2s ease;
+}
+
+/* Accent color on card hover */
+.artwork:hover .artwork-front,
+.artwork:hover .artwork-back {
+    border: 2px solid #1ed760; 
+}
+
+.artwork-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.artwork-back {
+    background-color: #434a47; /* Off-black/gray */
+    color: #fff;
+    transform: rotateY(180deg); 
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; 
+    text-align: left;        
+}
+
+.artwork-back h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.2rem;
+    font-family: 'Field Gothic Extended', sans-serif; 
+    font-weight: 700; 
+    color: #1ed760; /* Accent color for the card titles */
+}
+
+.hidden-desc {
+    display: none; 
+}
+
+.read-more-btn, #close-btn {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 10px 20px;
+    font-family: 'Field Gothic', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 30px; 
+    transition: background 0.2s, border 0.2s, color 0.2s;
+}
+
+#close-btn {
+    margin-bottom: 40px;
+    align-self: flex-start;
+}
+
+/* Accent color on button hover */
+.read-more-btn:hover, #close-btn:hover {
+    background: #1ed760; 
+    color: #121212; /* Off-black text so it's readable against the green */
+    border: 1px solid #1ed760;
+}
+
+
+/* =========================================
+   FULL SCREEN SPLIT VIEW STYLES
+   ========================================= */
+
+#full-view-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #121212; /* Off-black */
+    display: flex;
+    z-index: 2000; 
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.4s ease; 
+}
+
+#full-view-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.full-left {
+    width: 50%;
+    height: 100%;
+    padding: 10%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color: #fff;
+}
+
+.full-right {
+    width: 50%;
+    height: 100%;
+    background-color: #121212; /* Off-black */
+}
+
+.full-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    object-position: right center; /* Pins the image directly to the right border */
+}
+
+#full-title {
+    font-family: 'Field Gothic Extended', sans-serif;
+    font-weight: 700;
+    font-size: 3rem;
+    margin: 0 0 20px 0;
+    line-height: 1;
+    color: #1ed760; /* Accent color for the full screen title */
+}
+
+#full-desc {
+    font-family: 'Field Gothic', sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: #ccc;
+    max-width: 600px; 
+}
